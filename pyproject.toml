@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "etsy-search-ranking"
+version = "0.1.0"
+description = "Production-grade migration of personalized search ranking from GBDT to a Unified Deep Learning Ranker (Etsy-style)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "plotly>=5.15",
+]
+
+[project.optional-dependencies]
+tf = ["tensorflow>=2.15", "tensorflow-ranking>=0.5"]
+gbdt = ["lightgbm>=4.0", "xgboost>=2.0"]
+explain = ["shap>=0.44", "shapiq>=1.0"]
+dashboard = ["streamlit>=1.30"]
+dev = ["pytest>=7.4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

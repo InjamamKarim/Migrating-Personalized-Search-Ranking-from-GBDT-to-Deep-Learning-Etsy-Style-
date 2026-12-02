@@ -1,0 +1,228 @@
+{
+  "propensity_eta_estimated": 1.1731757289180567,
+  "offline_metrics": {
+    "gbdt_baseline": {
+      "model_name": "GBDT Baseline",
+      "ndcg_at_10": 0.7429433823238061,
+      "ndcg_at_5": 0.6964085111546697,
+      "ipw_ndcg_at_10": 0.4117815156871468,
+      "auc_pr": 0.37000453783982756,
+      "top10_purchase_rate": 0.14720000000000003,
+      "top10_revenue_per_query": 55.51334274654818,
+      "segment_ndcg_at_10": {
+        "head_exact": 0.791074618108664,
+        "broad_intent": 0.7243752302123548,
+        "long_tail_semantic": 0.7157519343962118
+      }
+    },
+    "failed_ensemble": {
+      "model_name": "Failed GBDT+NN Ensemble",
+      "ndcg_at_10": 0.7429433823238061,
+      "ndcg_at_5": 0.6964085111546697,
+      "ipw_ndcg_at_10": 0.4117815156871468,
+      "auc_pr": 0.37000453783982756,
+      "top10_purchase_rate": 0.14720000000000003,
+      "top10_revenue_per_query": 55.51334274654818,
+      "segment_ndcg_at_10": {
+        "head_exact": 0.791074618108664,
+        "broad_intent": 0.7243752302123548,
+        "long_tail_semantic": 0.7157519343962118
+      }
+    },
+    "unified_neural": {
+      "model_name": "Unified Neural Ranker",
+      "ndcg_at_10": 0.8039006266674232,
+      "ndcg_at_5": 0.7582606218720812,
+      "ipw_ndcg_at_10": 0.38269740873254027,
+      "auc_pr": 0.3086255660912404,
+      "top10_purchase_rate": 0.1392,
+      "top10_revenue_per_query": 52.25425524293226,
+      "segment_ndcg_at_10": {
+        "head_exact": 0.8396058152563319,
+        "broad_intent": 0.7885997630156218,
+        "long_tail_semantic": 0.7862419759106217
+      }
+    }
+  },
+  "statistical_tests": {
+    "failed_ensemble": {
+      "candidate_name": "failed_ensemble",
+      "baseline_mean_ndcg": 0.7429433823238061,
+      "candidate_mean_ndcg": 0.7429433823238061,
+      "mean_diff": 0.0,
+      "relative_lift": 0.0,
+      "ci_95_low": 0.0,
+      "ci_95_high": 0.0,
+      "permutation_p_value": 1.0,
+      "holm_adjusted_p_value": 1.0,
+      "passes_min_effect": false,
+      "passes_significance": false,
+      "required_queries_80pct_power": 250
+    },
+    "unified_neural": {
+      "candidate_name": "unified_neural",
+      "baseline_mean_ndcg": 0.7429433823238061,
+      "candidate_mean_ndcg": 0.8039006266674232,
+      "mean_diff": 0.06095724434361723,
+      "relative_lift": 0.08204830380607589,
+      "ci_95_low": 0.04920865767198314,
+      "ci_95_high": 0.07309161463358967,
+      "permutation_p_value": 0.0004997501249375312,
+      "holm_adjusted_p_value": 0.0009995002498750624,
+      "passes_min_effect": true,
+      "passes_significance": true,
+      "required_queries_80pct_power": 984
+    }
+  },
+  "latency_reports": {
+    "gbdt_baseline": {
+      "model_name": "GBDT Baseline",
+      "p50_ms": 3.151437733322382,
+      "p95_ms": 5.147070251405239,
+      "p99_ms": 7.514001000672629,
+      "pct_under_75ms": 1.0,
+      "passes_p99_sla": true,
+      "passes_majority_sla": true
+    },
+    "failed_ensemble": {
+      "model_name": "Failed GBDT+NN Ensemble",
+      "p50_ms": 258.07037495076656,
+      "p95_ms": 259.4224629178643,
+      "p99_ms": 259.89785279147327,
+      "pct_under_75ms": 0.0,
+      "passes_p99_sla": false,
+      "passes_majority_sla": false
+    },
+    "unified_neural": {
+      "model_name": "Unified Neural Ranker",
+      "p50_ms": 7.465729955583811,
+      "p95_ms": 8.987388759851456,
+      "p99_ms": 9.153115069493651,
+      "pct_under_75ms": 1.0,
+      "passes_p99_sla": true,
+      "passes_majority_sla": true
+    }
+  },
+  "online": {
+    "interleaving": {
+      "n_sessions": 4000,
+      "total_attributed_clicks": 8587,
+      "neural_wins": 1547,
+      "gbdt_wins": 1245,
+      "ties": 1208,
+      "neural_preference_rate": 0.5540830945558739,
+      "ci_95_low": 0.5356451381845424,
+      "ci_95_high": 0.5725210509272054,
+      "segment_preference": {
+        "broad_intent": 0.5606446140797285,
+        "long_tail_semantic": 0.5544174135723432,
+        "head_exact": 0.5444711538461539
+      }
+    },
+    "ab_test": {
+      "users_per_arm": 100000,
+      "gbdt_purchases_per_user": 0.7172773592687057,
+      "neural_purchases_per_user": 0.7611048100695346,
+      "purchases_lift_abs": 0.04382745080082884,
+      "purchases_lift_ci_95": [
+        0.040947273931614334,
+        0.04670762767004334
+      ],
+      "gbdt_revenue_per_user": 25.457876954388137,
+      "neural_revenue_per_user": 26.96516812208355,
+      "revenue_rel_lift": 0.059207261092351374,
+      "revenue_rel_ci_95": [
+        0.052067771353345255,
+        0.06634675083135749
+      ]
+    },
+    "launch_decision": {
+      "interleaving_pass": true,
+      "purchases_pass": true,
+      "revenue_guardrail_pass": true,
+      "ship_neural_ranker": true
+    }
+  },
+  "explainability": {
+    "neat_ir": {
+      "score_r2": 0.4719521255172865,
+      "mean_fidelity_ndcg10": 0.8578322035814181,
+      "pct_queries_ndcg10_ge_095": 0.072,
+      "segment_fidelity_ndcg10": {
+        "head_exact": 0.8567405997048271,
+        "broad_intent": 0.8552888247139947,
+        "long_tail_semantic": 0.8633289211381624
+      },
+      "flagged_opaque_segment": "broad_intent"
+    },
+    "listwise_shap": {
+      "group_shapley_values": {
+        "tabular": 0.46304444444444437,
+        "session": 0.11535555555555552,
+        "semantic_embedding": 0.24331111111111103,
+        "multimodal": 0.17993333333333328
+      },
+      "normalized_importance": {
+        "tabular": 0.4622842436876958,
+        "session": 0.11516617118504718,
+        "semantic_embedding": 0.24291165638703172,
+        "multimodal": 0.17963792873922696
+      },
+      "n_queries_explained": 25
+    },
+    "attention_audit": {
+      "mean_group_attention": {
+        "tabular": 0.2800804704427719,
+        "session": 0.15435197591781616,
+        "semantic_embedding": 0.33170180797576904,
+        "multimodal": 0.23386574506759644
+      },
+      "segment_attention": {
+        "long_tail_semantic": {
+          "tabular": 0.28673539417130606,
+          "session": 0.1524451140846525,
+          "semantic_embedding": 0.33248130338532583,
+          "multimodal": 0.2283381883587156
+        },
+        "head_exact": {
+          "tabular": 0.2804325657586257,
+          "session": 0.15190896826485792,
+          "semantic_embedding": 0.32471385101477307,
+          "multimodal": 0.24294461434086165
+        },
+        "broad_intent": {
+          "tabular": 0.2760223839432001,
+          "session": 0.15668581581364074,
+          "semantic_embedding": 0.33474108080069226,
+          "multimodal": 0.2325507185111443
+        }
+      },
+      "mean_explanation_latency_ms": 3.5403600707650185
+    },
+    "counterfactual_example": {
+      "query_id": 1400,
+      "listing_index_in_query": 12,
+      "original_rank": 7,
+      "target_rank": 3,
+      "achieved_rank": 7,
+      "original_price_usd": 58.97814937321496,
+      "counterfactual_price_usd": 58.97814937321496,
+      "original_seller_quality": 0.6634674890567102,
+      "counterfactual_seller_quality": 0.6634674890567102,
+      "feasible": false
+    }
+  },
+  "production_checklist": {
+    "GBDT baseline reproduced with NDCG@10, AUC-PR, and CVR logged": true,
+    "Ensemble negative result documented (no NDCG lift / latency infeasible)": true,
+    "Unified neural ranker trained with listwise loss & distillation": true,
+    "Offline significance: paired permutation p < 0.05 & bootstrap 95% CI > 0": true,
+    "Guardrail metrics (revenue/query, purchase rate) show no degradation": false,
+    "Latency budget: p99 < 250 ms & majority < 75 ms": true,
+    "Interleaving experiment completed with preference CI > 50%": true,
+    "A/B test launch rule satisfied (purchases & revenue guardrails)": true,
+    "Listwise RankingSHAP integrated for analyst review": true,
+    "Behavioral fidelity audit (NEAT-IR) completed": true,
+    "Drift monitoring & weekly holdout baseline ready": true
+  }
+}

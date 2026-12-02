@@ -1,0 +1,38 @@
+{
+  "random_seed": 42,
+  "data": {
+    "n_queries_train": 1200,
+    "n_queries_val": 200,
+    "n_queries_test": 250,
+    "candidates_per_query": 25,
+    "embedding_dim": 8,
+    "multimodal_dim": 8,
+    "random_exploration_fraction": 0.05,
+    "position_bias_eta": 1.15
+  },
+  "training": {
+    "neural_epochs": 12,
+    "neural_lr": 0.001,
+    "neural_l2": 0.001,
+    "distillation_alpha": 0.15,
+    "distillation_epochs": 10,
+    "ensemble_epochs": 15,
+    "batch_queries": 32
+  },
+  "pre_registered_thresholds": {
+    "min_relative_ndcg10_lift": 0.01,
+    "alpha": 0.05,
+    "bootstrap_resamples": 2000,
+    "permutation_resamples": 2000,
+    "max_p99_latency_ms": 250.0,
+    "target_majority_latency_ms": 75.0,
+    "min_interleaving_preference": 0.50,
+    "max_revenue_drop_lower_bound": -0.01,
+    "min_behavioral_fidelity_ndcg10": 0.95,
+    "min_behavioral_fidelity_query_pct": 0.90
+  },
+  "online_simulation": {
+    "interleaving_sessions": 4000,
+    "ab_test_users_per_arm": 100000
+  }
+}
